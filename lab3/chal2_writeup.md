@@ -1,0 +1,4 @@
+- phone_filter image : mention that we sort by PN to check for double PNs 
+- after highlighted_target_messages : point out how the message 3 No. is between message 1 and 2 
+- We pick the message to attempt by identifying a length that looks like it matches the file size (expense-form.txt is 1367 bytes)
+- 
