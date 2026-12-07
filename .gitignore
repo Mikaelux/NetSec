@@ -1,5 +1,7 @@
-demo.crt
-demo.key
-server.crt
-server.key
+*.crt
+*.key
 __pycache__/*
+*.pem
+*.con
+*.conf
+*.pcap
