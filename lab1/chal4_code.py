@@ -58,3 +58,4 @@ config.keyfile = "key.pem"
 config.alt_svc_headers = ['h3=":4433"']
 
 asyncio.run(serve(app, config))
+#flag netsec{UDP_bu7_w1th_f33l1ng5_3b3fa136}
