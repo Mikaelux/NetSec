@@ -10,7 +10,7 @@ A pairwise Transient Key (PTK) is then derived using two Nonces exchanged betwee
 
 ![Finding the bssid](screenshots/L1_identifying_bssid.png)
 
--The SSID is a human-readable field, in order to be able to select packets related to the target WiFi, we can get the bssid either through inspecting the frame details, or by adding the bssid (wlan.bssid) as its own column. The bssid is 00:1a:1e:aa:df:df.
+- The SSID is a human-readable field, in order to be able to select packets related to the target WiFi, we can get the bssid either through inspecting the frame details, or by adding the bssid (wlan.bssid) as its own column. The bssid is 00:1a:1e:aa:df:df.
 
 - The WPA2 4-way handshake runs over EAPOL, so we filter for EAPOL and the bssid found earlier:
 ![Filtering for handshake packets](screenshots/L1_message_sequences.png)
@@ -23,14 +23,40 @@ The selection needs to contain the beacon frame as well as all 4 messages.
 
 - The output file (-o L1_hashcat.hc22000) is then passed to the hashcat tool to attempt a guessing attack:
 
-![Finding the bssid](screenshots/L1_hashcatcmd.png)
+![Hashcat executed command](screenshots/L1_hashcatcmd.png)
 
 *Attack is ran using --potfile-disable because this was the second run of the command to get the screenshot, and hashcat keeps cracked hashes in potfiles*
 
-We run the hashcat command with the 22000 hash mode dedicated to WPA-PBKDF2-PMKID+EAPOL, on attack mode 3 for brute-force. Iterating over the passphrase space is computatioanlly expensive, the prompt defines a password pattern defined by the Acme IT policy that we can use to narrow the search down to just a 6 digit pattern:
+- We run the hashcat command with the 22000 hash mode dedicated to WPA-PBKDF2-PMKID+EAPOL, on attack mode 3 for brute-force. Iterating over the passphrase space is computatioanlly expensive, the prompt defines a password pattern defined by the Acme IT policy that we can use to narrow the search down to just a 6 digit pattern:
 >Acme's IT policy says the Wi-Fi passphrase is always Acme followed by six digits.
 
-We can define this constraint as a mask using the built-in charsets in hashcat, 'Acme?d?d?d?d?d?d' with *?d* the charset defining digits [0-9]
+- We can define this constraint as a mask using the built-in charsets in hashcat, 'Acme?d?d?d?d?d?d' with *?d* the charset defining digits [0-9]. Put together it gives us `hashcat -m 22000 L1_hashcat.hc22000 -a 3 'Acme?d?d?d?d?d?d' `
+
+![Discovered Passphrase](screenshots/L1_hashcat_res.png)
+
+- The result obtained is 'Acme898136', we can now use this passphrase to decrypt the traffic through the Edit>Preferences panel or by using the shortcut `Ctrl+Shift+P`, then protocol>IEEE 802.11>Decryption Keys :
+
+![Decryption Option](screenshots/L1_decryption_option.png)
+
+![Decryption menu](screenshots/L1_decryption_setup.png)
+
+- The decryption keys menu allows us to enable decryption keys by ticking the boxand define a key by choosing the type and the key as 'MyPassword:MySSID' in our case Acme898136:Acme-WiFi.
+
+- The decrypted traffic is highlighted in green in wireshark, from the protocol hierarchy, we can proceed with filtering for http packets only to group the decrypted packets the client could've used to send the flag to the intranet.
+![HTTP is the only application layer protocol](screenshots/L1_protocol_hierarchy.png)
+
+- We can filter for only http packets using 'http' or _ws.col.protocol == "HTTP", and specify the POST method since the employee is the one sending the FLAG:
+![The flag is in the data: text/plain field](screenshots/L1_found_flag.png)
+
+- We can find the flag in the packet details in the Line-based text data field: netsec{e9ba37fb48a7eaa6e850bfdb7d40e2dc}
+
+
+
+
+
+
+
+
 
 
 
