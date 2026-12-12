@@ -1,13 +1,11 @@
 - The attack replays message 3 in order to reset the PN, the client frames thus reuse the same keystreams as before. This means that replaying the frame gives us a cipher encrypted the same way. We can thus use C1 ⊕ C2 = P1 ⊕ P2, knowing one of the plaintexts can lead us to knowing the other through xor: P1 =  C1 ⊕ C2 ⊕ P2
 
 - We start by identifying the frames concerned, i.e: C1 and C2. Since we know C2 is supposed to be a replay of a message 3, we look for a pair of message 3 frames where the second doesn't come with a message 1 and 2 since it's a replayed frame.
-
 ![Filtering by eapol](screenshots/L2_eapol_filter.png)
 
 - We filter by EAPoL *(tshark -r capture.pcap -Y "eapol" -T fields \
   -e frame.number -e frame.time_relative -e wlan.sa -e wlan.da \
   -e eapol.keydes.replay_counter -e wlan.fc.retry)* (Extensible Authentication Protocol over LAN) to isolate the 4 way handshake frames, we also add a column through preferences>columns>add column for the message number
-
 ![Relevant frames](screenshots/L2_eapol_highlight.png)
 
 - The two frames selected are sent to the same supplicant, with the second set of 3->4 messages missing their initial 1->2, hinting that they could possibly be the attacker's replay.
@@ -16,11 +14,9 @@
 ![PN replay](screenshots/L2_PN_recount.png)
 
 - We filter by the apple device's MAC address as the transmitter, and notice the cutoff with frame 271 (message 4) where the PN added as a column resets from 0x0D back to 0x01. Now we need to identify the two encrypted messages we can use, as previously stated, the keystream is reused when the PN is reused. 
-
 ![Filtering by apple device, sorted by PNs](screenshots/L2_phone_filter.png)
 
 - Duplicate PNs aren't necessarily useful, we're looking for a pair with the same PN but that center the message 3 replay frame number between theirs. A trim condition is also the provided plaintext for C1 ***expense-form.txt*** which alone is 1.3kb, so our first message's frame length needs to be <u>AT LEAST</u> 1300
-
 ![Most likely frames](screenshots/L2_highlighted_target_messages.png)
 
 - The initial frame observed here is the only one relatively close to the size, as stated in the challenge technique:
