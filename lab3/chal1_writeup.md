@@ -7,7 +7,6 @@ A pairwise Transient Key (PTK) is then derived using two Nonces exchanged betwee
 ### Steps:
 
 - We start by identifying the packets concerned, the information needed is contained in the 4-way handshake, so we need a successfully completed handshake's packets for the "Acme-WiFi"
-
 ![Finding the bssid](screenshots/L1_identifying_bssid.png)
 
 - The SSID is a human-readable field, in order to be able to select packets related to the target WiFi, we can get the bssid either through inspecting the frame details, or by adding the bssid (wlan.bssid) as its own column. The bssid is 00:1a:1e:aa:df:df.
@@ -22,7 +21,6 @@ The selection needs to contain the beacon frame as well as all 4 messages.
 ![Using hcxpcapngtool](screenshots/L1_hexcap_command.png)
 
 - The output file (-o L1_hashcat.hc22000) is then passed to the hashcat tool to attempt a guessing attack:
-
 ![Hashcat executed command](screenshots/L1_hashcatcmd.png)
 
 *Attack is ran using --potfile-disable because this was the second run of the command to get the screenshot, and hashcat keeps cracked hashes in potfiles*
@@ -31,13 +29,10 @@ The selection needs to contain the beacon frame as well as all 4 messages.
 >Acme's IT policy says the Wi-Fi passphrase is always Acme followed by six digits.
 
 - We can define this constraint as a mask using the built-in charsets in hashcat, 'Acme?d?d?d?d?d?d' with *?d* the charset defining digits [0-9]. Put together it gives us `hashcat -m 22000 L1_hashcat.hc22000 -a 3 'Acme?d?d?d?d?d?d' `
-
 ![Discovered Passphrase](screenshots/L1_hashcat_res.png)
 
 - The result obtained is 'Acme898136', we can now use this passphrase to decrypt the traffic through the Edit>Preferences panel or by using the shortcut `Ctrl+Shift+P`, then protocol>IEEE 802.11>Decryption Keys :
-
 ![Decryption Option](screenshots/L1_decryption_option.png)
-
 ![Decryption menu](screenshots/L1_decryption_setup.png)
 
 - The decryption keys menu allows us to enable decryption keys by ticking the boxand define a key by choosing the type and the key as 'MyPassword:MySSID' in our case Acme898136:Acme-WiFi.
