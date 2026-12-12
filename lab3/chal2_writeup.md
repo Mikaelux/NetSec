@@ -29,6 +29,8 @@ the ***expense-form.txt*** file is 1367 bytes, when summed with the rest we get 
 ![Frame number 375's data](screenshots/L2_tsharkdata2.png)
 
 - We used a simple script that trims the payloads to remove the headers (48 bits of the encrypted LLC SNAP, IPV4 and TCP headers (The CCMP isnt in the data body, so we dont include it in the trimmed bits)) and XORs the plaintext from expense-form.txt with C1 (frame 192 data) and C2 (frame 375 data) then prints the frame 375 decrypted data:
+
+*** 
 b'POST /login HTTP/1.1\r\nHost: intranet.acme.test\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 64\r\n\r\nuser=l.ferrari&password=netsec{a779a3139f7fe28c936bac6f2ebf78c1}'
 POST /login HTTP/1.1
 Host: intranet.acme.test
@@ -36,6 +38,7 @@ Content-Type: application/x-www-form-urlencoded
 Content-Length: 64
 
 user=l.ferrari&password=netsec{a779a3139f7fe28c936bac6f2ebf78c1}
+***
 
 The password/flag are thus: netsec{a779a3139f7fe28c936bac6f2ebf78c1}
 
