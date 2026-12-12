@@ -1,15 +1,16 @@
-- The challenge consists of recovering a passphrase to decrypt the traffic on the Acme-WiFi network.
-The WiFi network is a WiFi security mode that uses a single shared passphrase to authenticate traffic and AES encryption to protect it, the protocol derives a PMK from the passphrase using the following formula:
+- The challenge consists of recovering a passphrase to decrypt the traffic on the Acme-WiFi network. Acme-WiFi uses WPA2-PSK which is a WiFi security mode that uses a single shared passphrase to authenticate traffic and AES encryption to protect it. both the client and AP derive a Pairewise Master Key (PM)K from the passphrase using the following formula:
 $$\text{PMK} = \text{PBKDF2-HMAC-SHA1}(\text{passphrase},\ \text{ESSID},\ 4096,\ 256\text{ bits})$$.
-With the PTK then derived from two Nonces exchanged between the AP and Client.
+A pairwise Transient Key (PTK) is then derived using two Nonces exchanged between the AP and Client along with their MAC addresses, the Key Confirmation Key part of the PTK is used to compute the 128-bit (16-byte) Message Integrity Code (MIC).
 
-- With access to the EAPOL handshake messages we have access to the unencrypted MIC, the nonces, the ESSID and the MAC addresses of the AP and Client, and we can execute a guessing attack, where we rotate over possible passphrases, rederive the keys ourselves from the information we have, and compare the obtained MICs, since the MIC uses HMAC-SHA1 the same passphrase should generate the same MIC. While this attack method is usually inefficient, we have a fixed pattern for the 
+- With access to the EAPOL handshake messages we have access to the unencrypted MIC, the nonces, the ESSID and the MAC addresses of the AP and Client. This lets us execute an offline guessing attack, where we test possible passphrases, rederive the keys ourselves, and compare the obtained MICs. since the MIC uses HMAC-SHA1 the same passphrase should generate the same MIC.
 
+### Steps:
 
-- We start by identifying the packets concerned, the information needed is contained in the 4-way handshake, so we need a successfully completed 4.way handshake for the Wi-Fi "Acme-WiFi"
+- We start by identifying the packets concerned, the information needed is contained in the 4-way handshake, so we need a successfully completed handshake's packets for the "Acme-WiFi"
+
 ![Finding the bssid](screenshots/L1_identifying_bssid.png)
 
-The ssid is a human-readable field, in order to be able to select packets related to the target WiFi, we can get the bssid either through inspecting the frame details, or by adding the bssid (wlan.bssid) as its own column. The bssid is 00:1a:1e:aa:df:df.
+-The SSID is a human-readable field, in order to be able to select packets related to the target WiFi, we can get the bssid either through inspecting the frame details, or by adding the bssid (wlan.bssid) as its own column. The bssid is 00:1a:1e:aa:df:df.
 
 - The WPA2 4-way handshake runs over EAPOL, so we filter for EAPOL and the bssid found earlier:
 ![Filtering for handshake packets](screenshots/L1_message_sequences.png)
