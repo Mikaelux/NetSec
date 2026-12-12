@@ -28,6 +28,7 @@ The selection needs to contain the beacon frame as well as all 4 messages.
 
 We run the hashcat command with the 22000 hash mode dedicated to WPA-PBKDF2-PMKID+EAPOL, on attack mode 3 for brute-force. Iterating over the passphrase space is computatioanlly expensive, the prompt defines a password pattern defined by the Acme IT policy that we can use to narrow the search down to just a 6 digit pattern:
 >Acme's IT policy says the Wi-Fi passphrase is always Acme followed by six digits.
+
 We can define this constraint as a mask using the built-in charsets in hashcat, 'Acme?d?d?d?d?d?d' with *?d* the charset defining digits [0-9]
 
 
