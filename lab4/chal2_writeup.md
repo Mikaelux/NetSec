@@ -28,7 +28,7 @@
 - The first byte is dedicated to the opcode, so we test the following two bytes (respecting the sequence stated by the prompt). The counter is incremented on the app's side after being read to match what the lcok expects next, so we xor 86**5ddd**5586aa7b81f3b78a and 6e01 (6d01 incremented).
 
 - This gives us 33dc, which we can test by decrypting the following command frame to see if we will get the following number 6f01. The next command frame in the [capture file](chal2_capture.txt) is 855cddbe7be0cf19ccfb0a so 
-![XOR test](L2_XOR_2.png)
+![XOR test](screenshots/L2_XOR_2.png)
 
 - Iterating this over the command frames not only confirms we're going in the right direction but also gives us the second part of the key such that XX33DCXXXXXXXXXXXXXXXX.
 
