@@ -6,7 +6,7 @@ HOST = "10.8.0.55"
 PORT = 9101
 
 CMD_HANDLE = "0x0025"
-UNLOCK_OPCODE = 0x01  # Check capture if needed (0x01 vs 0x02)
+UNLOCK_OPCODE = 0x01  # Capture only needs 0x01 looks like, tried apture only needs 0x01 looks like, tried alternaint g0x01 0x02, no issue there
 KEY11 = bytes.fromhex("8433dc89c21679e9d9b532")
 
 START_COUNTER = 0x0200
