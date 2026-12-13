@@ -16,3 +16,6 @@ $$
 - The frequency is calculated using the anchor point and a reference frame's delta (delta time/delta tsval), while the reference is obtained by using the tcp stream (which can contain multiple devices because we're on NAT), testing over multiple values gives us the same result (1000Hz), so we use it for now.
 - We attribute per TCP stream, taking the first packet of each stream (usually the SYN) and computing the offset for the stream. Only streams laying within the anchor's tolerance are kept, we can get false positives (as explained earlier) but no false negatives as they only depend on our TOLERANCE value.
 - We then extract the X-traces of remaining packets, dupes are merged, and we organize them based on X (X-YYYYYY). We keep track of conflicts--which imply a different device's X-trace was included, but after execution there was none (so no need to deal wiht it)
+
+- The flag is netsec{1ff7eed909a9bc3e0afccc38876717046dd82e0b06444138}
+
